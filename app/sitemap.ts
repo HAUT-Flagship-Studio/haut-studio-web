@@ -1,9 +1,16 @@
 import type { MetadataRoute } from 'next'
 import { BLOG_ARTICLES } from '@/lib/data'
 import { MAKE_PAGES } from '@/lib/makes'
+import { isoMonth } from '@/lib/dates'
 
 const BASE_URL = 'https://hautppfstudio.com'
 
+/*
+ * lastModified only where it comes from real content: an article's own date.
+ * Pages get none — a build timestamp on every URL is discarded by Google, and
+ * an absent field is worth more than a discarded one. Changes are announced
+ * to Bing by scripts/indexnow.mjs instead.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1 },
@@ -22,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_ARTICLES.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: isoMonth(post.date),
     changeFrequency: 'monthly',
     priority: 0.5,
   }))

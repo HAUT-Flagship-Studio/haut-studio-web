@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ARTICLE_AUTHOR, BLOG_ARTICLES, SERVICES_OVERVIEW, STUDIO, articleTitleTag } from '@/lib/data'
 import { PhoneLink } from '@/components/TrackedLinks'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import { isoMonth } from '@/lib/dates'
 
 export async function generateMetadata({
   params,
@@ -19,13 +21,6 @@ export async function generateMetadata({
       canonical: `https://hautppfstudio.com/blog/${slug}`,
     },
   }
-}
-
-/** "October 2026" → "2026-10", a valid ISO 8601 date for datePublished. */
-function isoMonth(label: string): string {
-  const d = new Date(`1 ${label}`)
-  if (Number.isNaN(d.getTime())) throw new Error(`Unparseable article date: ${label}`)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
 export function generateStaticParams() {
@@ -72,6 +67,12 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <BreadcrumbSchema
+        trail={[
+          { name: 'Blog', path: '/blog' },
+          { name: article.title, path: `/blog/${slug}` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

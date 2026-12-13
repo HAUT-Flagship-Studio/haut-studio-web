@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { PhoneLink } from '@/components/TrackedLinks'
 import { STUDIO } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 export interface LegalSection {
   heading: string
@@ -14,17 +15,21 @@ export interface LegalSection {
  */
 export default function LegalPage({
   title,
+  path,
   updated,
   intro,
   sections,
 }: {
   title: string
+  /** The page's own path, for its BreadcrumbList. */
+  path: string
   updated: string
   intro: ReactNode
   sections: LegalSection[]
 }) {
   return (
     <main className="bg-[#1A292E] precision-grid px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <BreadcrumbSchema trail={[{ name: title, path }]} />
       <article className="max-w-3xl mx-auto">
         <p className="text-[#9FFE0A] font-roboto text-sm tracking-[0.2em] uppercase mb-3">{STUDIO.name}</p>
         <h1 className="font-kanit font-bold text-white text-4xl lg:text-5xl leading-tight mb-3">{title}</h1>

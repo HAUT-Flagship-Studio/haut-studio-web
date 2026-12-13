@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { breadcrumbSchema } from '@/components/BreadcrumbSchema'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -97,14 +98,10 @@ export default async function MakePPFPage({ params }: { params: Promise<{ make: 
         highPrice: Math.max(...packages.map((p) => p.price)),
       },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Paint Protection Film', item: `${BASE_URL}/ppf` },
-        { '@type': 'ListItem', position: 2, name: page.make, item: `${BASE_URL}/ppf/${page.slug}` },
-      ],
-    },
+    breadcrumbSchema([
+      { name: 'Paint Protection Film', path: '/ppf' },
+      { name: page.make, path: `/ppf/${page.slug}` },
+    ]),
   ]
 
   return (

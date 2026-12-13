@@ -9,6 +9,7 @@ import DriveFrom from '@/components/DriveFrom'
 import { WINDOW_TINT_PACKAGES, TINT_FEATURE_MATRIX, TINT_FAQ_ITEMS } from '@/lib/data'
 import { TINT_FROM_PRICE } from '@/lib/pricing'
 import { buildFaqSchema } from '@/lib/faqSchema'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 // "Window Tinting" on its own reads as any glass in any building, and Google
 // took it literally: through September this page collected "home window
@@ -65,6 +66,7 @@ export default function WindowTintPage() {
 
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Window Tint', path: '/window-tint' }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

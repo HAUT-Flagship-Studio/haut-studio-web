@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero'
 import QuoteButton from '@/components/QuoteButton'
 import { PhoneLink, AddressLink } from '@/components/TrackedLinks'
 import { STUDIO } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 // This page deliberately does not describe itself as a "PPF, ceramic coating and
 // window tint installer in Hackensack" — that is what /ppf, /ceramic and
@@ -62,6 +63,7 @@ const STATS = [
 export default function AboutPage() {
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'About', path: '/about' }]} />
       <PageHero
         backgroundImage="/assets/hero-car-photo.webp"
         eyebrow="About the Studio"

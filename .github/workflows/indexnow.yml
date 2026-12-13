@@ -1,0 +1,21 @@
+# After every successful Production deployment on Vercel, tell IndexNow
+# (Bing and other engines) which public pages that deploy added or changed.
+# Vercel reports its deployments to GitHub; this listens for those reports.
+name: IndexNow
+
+on:
+  deployment_status:
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Submit pages changed by this deploy
+        run: node scripts/indexnow.mjs --changed "${{ github.event.deployment.sha }}~1" "${{ github.event.deployment.sha }}"

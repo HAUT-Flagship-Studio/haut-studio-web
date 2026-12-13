@@ -183,6 +183,7 @@ const SECTIONS: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalPage
+      path="/privacy"
       title="Privacy Policy"
       updated="November 25, 2026"
       intro={

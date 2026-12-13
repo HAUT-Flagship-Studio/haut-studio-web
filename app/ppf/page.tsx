@@ -12,6 +12,7 @@ import DriveFrom from '@/components/DriveFrom'
 import { PPF_PACKAGES, PPF_FAQ_ITEMS } from '@/lib/data'
 import { MAKE_PAGES } from '@/lib/makes'
 import { buildFaqSchema } from '@/lib/faqSchema'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 const PAINT_THREATS = [
   {
@@ -48,6 +49,7 @@ export default function PPFPage() {
 
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Paint Protection Film', path: '/ppf' }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -106,6 +106,7 @@ const SECTIONS: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms"
       title="Terms of Service"
       updated="November 25, 2026"
       intro={

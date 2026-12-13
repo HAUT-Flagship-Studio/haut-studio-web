@@ -8,6 +8,7 @@ import DriveFrom from '@/components/DriveFrom'
 import { CERAMIC_PACKAGE, CERAMIC_FAQ_ITEMS } from '@/lib/data'
 import { CERAMIC_FROM_PRICE } from '@/lib/pricing'
 import { buildFaqSchema } from '@/lib/faqSchema'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 export const metadata: Metadata = {
   title: 'Ceramic Coating in Hackensack, NJ | HAUT Flagship Studio',
@@ -58,6 +59,7 @@ export default function CeramicPage() {
 
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Ceramic Coating', path: '/ceramic' }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

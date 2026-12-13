@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 import Reviews from '@/components/Reviews'
 import { STUDIO } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 export const metadata: Metadata = {
   // Describes the reviews, not the service menu — the service pages own that.
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function ReviewsPage() {
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Reviews', path: '/reviews' }]} />
       <PageHero
         backgroundImage="/assets/hero-car-photo.webp"
         eyebrow="Client Reviews"

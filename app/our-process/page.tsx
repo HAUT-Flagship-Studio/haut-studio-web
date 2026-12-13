@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import QuoteButton from '@/components/QuoteButton'
 import { STUDIO } from '@/lib/data'
 import { PhoneLink } from '@/components/TrackedLinks'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 export const metadata: Metadata = {
   // Describes the method, not the service menu — the service pages own that.
@@ -155,6 +156,7 @@ function ProcessSection({
 export default function OurProcessPage() {
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Our Process', path: '/our-process' }]} />
       <PageHero
         backgroundImage="/assets/service-ppf.webp"
         eyebrow="How It's Done"

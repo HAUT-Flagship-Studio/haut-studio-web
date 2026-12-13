@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero'
 import QuoteButton from '@/components/QuoteButton'
 import { PhoneLink, AddressLink } from '@/components/TrackedLinks'
 import { STUDIO } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import {
   BEYOND_RADIUS,
   SERVICE_AREA,
@@ -46,6 +47,7 @@ export default function ServiceAreaPage() {
 
   return (
     <main>
+      <BreadcrumbSchema trail={[{ name: 'Service Area', path: '/service-area' }]} />
       <PageHero
         backgroundImage="/assets/hero-car-photo.webp"
         eyebrow="Service Area"

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import BookingForm from '@/components/BookingForm'
 import { AddressLink, PhoneLink } from '@/components/TrackedLinks'
 import { STUDIO } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 // The booking link on the Google Business Profile points here. It describes
 // booking, not the service menu — the service pages own that (check-seo rule 4).
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <main className="bg-[#1A292E] precision-grid pt-36 pb-20 md:pt-44 px-4 sm:px-6 lg:px-8">
+      <BreadcrumbSchema trail={[{ name: 'Book a Drop-off', path: '/book' }]} />
       <div className="max-w-3xl mx-auto">
         <p className="text-[#9FFE0A] font-roboto text-xs tracking-widest uppercase mb-3">✦ Booking</p>
         <h1 className="font-kanit font-black text-white text-4xl sm:text-5xl leading-tight mb-4">

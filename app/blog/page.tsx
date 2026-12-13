@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { BLOG_ARTICLES } from '@/lib/data'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 
 export const metadata: Metadata = {
   title: 'PPF & Ceramic Coating Guides | HAUT Flagship Studio Blog',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <main className="bg-[#1A292E] min-h-screen precision-grid pt-24">
+      <BreadcrumbSchema trail={[{ name: 'Blog', path: '/blog' }]} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="mb-14">
