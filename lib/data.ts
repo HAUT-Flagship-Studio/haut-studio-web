@@ -123,6 +123,18 @@ export const STUDIO = {
   lng: -74.0652157,
 }
 
+/**
+ * The studio's own profiles — not the brand's (@haut_usa and its Facebook page
+ * are haut-usa.com's). Shown in the footer, and the LocalBusiness schema's
+ * sameAs is built from this list, so a profile is linked visibly and claimed
+ * together. Facebook is linked by its numeric page ID from Meta Business Suite,
+ * which survives a change of the page's username. The studio has no TikTok.
+ */
+export const STUDIO_SOCIAL_LINKS = [
+  { label: 'Instagram', href: 'https://www.instagram.com/hautflagshipstudio/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/1411325428720081' },
+] as const
+
 export const PPF_PACKAGES: PackageItem[] = [
   {
     id: 'front-end',

@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { AD_LANDINGS } from '@/lib/offers'
 import { useQuiz } from './QuizProvider'
-import { STUDIO } from '@/lib/data'
+import { STUDIO, STUDIO_SOCIAL_LINKS } from '@/lib/data'
 import { PhoneLink, AddressLink } from './TrackedLinks'
 
 const FOOTER_LINKS = {
@@ -136,6 +136,23 @@ export default function Footer() {
                 {STUDIO.hours}
               </div>
             </address>
+
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-6">
+              {STUDIO_SOCIAL_LINKS.map((social) => (
+                <li key={social.href}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={`footer_social_${social.label.toLowerCase()}`}
+                    className="inline-flex min-h-[44px] items-center font-roboto text-[#DADADA]/60 hover:text-[#9FFE0A] text-sm transition-colors"
+                  >
+                    {social.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Footer Links */}

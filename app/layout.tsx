@@ -13,6 +13,7 @@ import {
   WINDOW_TINT_PACKAGES,
   STUDIO,
   CLIENT_REVIEWS,
+  STUDIO_SOCIAL_LINKS,
 } from '@/lib/data'
 import { SERVICE_AREA, STATE_NAMES, ALL_NAMED_TOWNS } from '@/lib/serviceArea'
 
@@ -91,7 +92,7 @@ const localBusinessSchema = {
   image: 'https://hautppfstudio.com/assets/og-image.jpg',
   url: 'https://hautppfstudio.com',
   hasMap: STUDIO.mapsHref,
-  sameAs: [STUDIO.mapsHref],
+  sameAs: [STUDIO.mapsHref, ...STUDIO_SOCIAL_LINKS.map((link) => link.href)],
   brand: { '@type': 'Brand', name: 'HAUT' },
   telephone: '+1-201-201-0170',
   address: {
