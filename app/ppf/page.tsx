@@ -13,6 +13,8 @@ import { PPF_PACKAGES, PPF_FAQ_ITEMS } from '@/lib/data'
 import { MAKE_PAGES } from '@/lib/makes'
 import { buildFaqSchema } from '@/lib/faqSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import PPFAtAGlance from '@/components/PPFAtAGlance'
+import { PPF_FROM_PRICE } from '@/lib/pricing'
 
 const PAINT_THREATS = [
   {
@@ -33,13 +35,39 @@ const PAINT_THREATS = [
   },
 ]
 
+// Title and description name the service the way people search for it —
+// "paint protection film", "clear bra", the town — and the from-price, read
+// from the calculator. Before 2026-12-13 the homepage, not /ppf, answered
+// those searches (see components/PPFAtAGlance.tsx).
 export const metadata: Metadata = {
-  title: 'Paint Protection Film in Hackensack, NJ | HAUT Flagship Studio',
-  description:
-    'PPF in Hackensack, NJ: self-healing film, 10-year manufacturer warranty, cut with HAUT Precision Scan so no blade touches paint. Packages and prices by car.',
+  title: 'Paint Protection Film & Clear Bra in Hackensack, NJ | HAUT',
+  description: `Paint protection film (clear bra) in Hackensack, NJ from $${PPF_FROM_PRICE.toLocaleString('en-US')}: plotter-cut so no blade touches paint, 10-year transferable warranty.`,
   alternates: {
     canonical: 'https://hautppfstudio.com/ppf',
   },
+}
+
+// The service this page sells, with the package prices the page shows.
+// Provider points at the sitewide AutomotiveBusiness in app/layout.tsx.
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Paint Protection Film Installation',
+  alternateName: ['PPF', 'Clear Bra'],
+  serviceType: 'Paint protection film installation',
+  url: 'https://hautppfstudio.com/ppf',
+  provider: { '@id': 'https://hautppfstudio.com/#studio' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Bergen County, New Jersey' },
+  offers: PPF_PACKAGES.map((pkg) => ({
+    '@type': 'Offer',
+    name: pkg.name,
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: pkg.price,
+      ...(pkg.priceMax ? { maxPrice: pkg.priceMax } : {}),
+      priceCurrency: 'USD',
+    },
+  })),
 }
 
 export default function PPFPage() {
@@ -53,6 +81,10 @@ export default function PPFPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       <Hero
         backgroundImage="/assets/ppf-page-cover.webp"
@@ -70,6 +102,8 @@ export default function PPFPage() {
         subtitle="Defend your vehicle against rock chips, swirl marks, and road debris with HAUT's proprietary self-healing Paint Protection Film. Digitally cut with zero razor blades on your paint, extended for wrapped edges, and backed by a 10-year manufacturer warranty."
         trustBadges={['★ 5.0 Google Reviews', '100% HAUT Precision Scan Cut (Zero Blades)', 'Custom Extended-Wrapped Edges', '10-Year Transferable Warranty']}
       />
+
+      <PPFAtAGlance />
 
       <InstallFears />
 
