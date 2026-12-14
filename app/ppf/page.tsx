@@ -13,7 +13,7 @@ import { PPF_PACKAGES, PPF_FAQ_ITEMS } from '@/lib/data'
 import { MAKE_PAGES } from '@/lib/makes'
 import { buildFaqSchema } from '@/lib/faqSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
-import PPFAtAGlance from '@/components/PPFAtAGlance'
+import ServiceAtAGlance from '@/components/ServiceAtAGlance'
 import { PPF_FROM_PRICE } from '@/lib/pricing'
 
 const PAINT_THREATS = [
@@ -38,7 +38,7 @@ const PAINT_THREATS = [
 // Title and description name the service the way people search for it —
 // "paint protection film", "clear bra", the town — and the from-price, read
 // from the calculator. Before 2026-12-13 the homepage, not /ppf, answered
-// those searches (see components/PPFAtAGlance.tsx).
+// those searches (see components/ServiceAtAGlance.tsx).
 export const metadata: Metadata = {
   title: 'Paint Protection Film & Clear Bra in Hackensack, NJ | HAUT',
   description: `Paint protection film (clear bra) in Hackensack, NJ from $${PPF_FROM_PRICE.toLocaleString('en-US')}: plotter-cut so no blade touches paint, 10-year transferable warranty.`,
@@ -103,7 +103,36 @@ export default function PPFPage() {
         trustBadges={['★ 5.0 Google Reviews', '100% HAUT Precision Scan Cut (Zero Blades)', 'Custom Extended-Wrapped Edges', '10-Year Transferable Warranty']}
       />
 
-      <PPFAtAGlance />
+      <ServiceAtAGlance
+        track="ppf_glance"
+        service="PPF"
+        heading="Paint Protection Film (Clear Bra) in Hackensack, NJ"
+        intro="Paint protection film — also called PPF or clear bra — is a clear, self-healing film laid over the factory clear coat. It takes the stone chips, wash scratches and road salt instead of the paint, and a paint-depth gauge still reads factory-original under it. HAUT Flagship Studio is the film manufacturer's own studio and installs it at 361 NJ-17 in Hackensack."
+        packages={PPF_PACKAGES}
+        priceNote={
+          <>
+            The price depends on the vehicle class: Tesla, sedan or coupe, SUV, or exotic and large SUV. The{' '}
+            <a href="#packages" className="underline underline-offset-2 hover:text-[#9FFE0A]">table below</a> lists every class.
+          </>
+        }
+        facts={[
+          {
+            term: 'Time',
+            detail:
+              'A full car takes three to five business days. After the last panel the film bonds for 24 to 48 hours in a climate-controlled bay before the car leaves.',
+          },
+          {
+            term: 'Warranty',
+            detail:
+              'Ten years from the film manufacturer against yellowing, cracking and adhesive failure, registered to the car and transferable to the next owner.',
+          },
+          {
+            term: 'Cutting',
+            detail:
+              'Patterns are traced by hand on the car, digitized with HAUT Precision Scan and plotter-cut before the car enters the bay. No blade is used on the paint; edges are wrapped behind the panel.',
+          },
+        ]}
+      />
 
       <InstallFears />
 

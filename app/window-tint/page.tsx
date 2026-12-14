@@ -10,6 +10,7 @@ import { WINDOW_TINT_PACKAGES, TINT_FEATURE_MATRIX, TINT_FAQ_ITEMS } from '@/lib
 import { TINT_FROM_PRICE } from '@/lib/pricing'
 import { buildFaqSchema } from '@/lib/faqSchema'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema'
+import ServiceAtAGlance from '@/components/ServiceAtAGlance'
 
 // "Window Tinting" on its own reads as any glass in any building, and Google
 // took it literally: through September this page collected "home window
@@ -86,6 +87,32 @@ export default function WindowTintPage() {
         }
         subtitle="Ceramic IR film for your car's glass, blocking the heat and UV exposure that fade interior trim and crack dashboards — cut from the same HAUT Precision Scan patterns as our PPF, installed by Bergen County's certified master installers. Vehicles only: we do not tint homes or storefronts."
         ctaLabel="Get Custom Estimate"
+      />
+
+      <ServiceAtAGlance
+        track="tint_glance"
+        service="window tint"
+        heading="Car Window Tinting in Hackensack, NJ"
+        intro="Ceramic IR window film for cars, trucks and SUVs — not homes or storefronts. The film blocks infrared heat and UV at the glass, so the cabin stays cooler and the interior trim does not fade, and its non-metallic particles leave phone, GPS and radio signal alone. Every pattern is plotter-cut for the window it goes on, at 361 NJ-17 in Hackensack."
+        packages={WINDOW_TINT_PACKAGES}
+        priceNote={
+          <>
+            The price steps up slightly for SUVs and exotics. The{' '}
+            <a href="#packages" className="underline underline-offset-2 hover:text-[#9FFE0A]">packages below</a> show every option.
+          </>
+        }
+        facts={[
+          {
+            term: 'NJ law',
+            detail:
+              'Front side windows and the windshield must let in more than 70% of light, so they take the lightest legal shade. Rear side windows and the rear glass can go as dark as 5%. We confirm the legal shade for each window before the film goes on.',
+          },
+          {
+            term: 'After',
+            detail:
+              'Keep the windows up for several days while the adhesive cures; the exact time depends on the film and the weather, and we go through it at pickup.',
+          },
+        ]}
       />
 
       {/* Benefits + VLT options */}
